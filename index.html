@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Trắc nghiệm Tin học + Đúng Sai( vanduc )</title>
+<style>
+body { font-family: Arial; padding: 20px; }
+.question { margin-bottom: 20px; }
+.correct { color: green; font-weight: bold; }
+.wrong { color: red; font-weight: bold; }
+button { padding: 10px 18px; margin: 10px 5px; font-size: 15px; }
+.answer-detail { margin-top:5px; padding-left:15px; }
+label { display:block; margin:2px 0; }
+h2 { margin-top:40px; }
+</style>
+</head>
+<body>
+
+<h2>TRẮC NGHIỆM TIN HỌC (40 câu)</h2>
+<form id="quiz"></form>
+<h2>ĐÚNG SAI TIN HỌC (4 câu)</h2>
+<form id="dsquiz"></form>
+
+<button onclick="submitAll()">Nộp bài</button>
+<h3 id="result"></h3>
+
+<script>
+// ---------------- 30 câu trắc nghiệm ----------------
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    let j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+}
+
+let mcq = [
+{q:"Câu 1. Phát biểu nào sau đây là SAI?", a:[
+"AI có thể thay thế một số nghề",
+"AI đang phụ thuộc vào con người",
+"AI hoàn toàn có thể thay thế con người",
+"AI hỗ trợ thực hiện nhiều công việc"
+], c:2},
+
+{q:"Câu 2. Lạm dụng AI trong học tập gây ra hậu quả nào?", a:[
+"Hạn chế hoạt động trí tuệ",
+"Kết quả học tập tiến bộ",
+"Nâng cao kĩ năng máy tính",
+"Giảm thời gian học"
+], c:0},
+
+{q:"Câu 3. Lĩnh vực dùng AI để phát hiện gian lận, giao dịch đáng ngờ?", a:[
+"Tự động hóa",
+"Dịch vụ khách hàng",
+"Giáo dục – đào tạo",
+"Tài chính – ngân hàng"
+], c:3},
+
+{q:"Câu 4. AI không có đặc trưng nào sau đây?", a:[
+"Khả năng hiểu ngôn ngữ",
+"Khả năng nhận thức môi trường",
+"Khả năng rút kinh nghiệm từ sai lầm",
+"Khả năng giải quyết vấn đề"
+], c:2},
+
+{q:"Câu 5. Tên gọi khác của mạng WiFi là?", a:[
+"Mạng WLAN",
+"Mạng Internet",
+"Mạng cục bộ",
+"Mạng Không dây"
+], c:3},
+
+{q:"Câu 6. Phát biểu nào sau đây là SAI về Access Point (AP)?", a:[
+"AP thu phát tín hiệu không dây",
+"AP có thể thay thế hub, switch",
+"AP có khả năng định tuyến",
+"AP truyền tín hiệu dạng số"
+], c:2},
+
+{q:"Câu 7. Giao thức đặc thù của Internet là?", a:[
+"TCP/DNS",
+"IP/DNS",
+"IP/MAC",
+"TCP/IP"
+], c:3},
+
+{q:"Câu 8. Modem thường được tích hợp trong thiết bị nào?", a:[
+"Access Point",
+"Hub",
+"Switch",
+"Router"
+], c:3},
+
+{q:"Câu 9. Hiện tượng xung đột tín hiệu thường xảy ra trên?", a:[
+"Switch",
+"Hub",
+"Router",
+"Access Point"
+], c:1},
+
+{q:"Câu 10. Phát biểu KHÔNG ĐÚNG về Switch?", a:[
+"Switch gồm nhiều cổng kết nối",
+"Switch có khả năng biến đổi tín hiệu",
+"Switch tạo kết nối giữa trạm gửi – nhận",
+"Switch không tích hợp WiFi"
+], c:1},
+
+{q:"Câu 11. Hành vi nào KHÔNG thể hiện ứng xử nhân văn trên mạng?", a:[
+"Đăng ảnh bạn trong tư thế không đẹp",
+"sử dụng những ngôn từ Khiêm nhã khi phê phán bạn bè trên MXH",
+"Tôn trọng ý kiến người khác",
+"Chủ động bảo vệ quyền riêng tư"
+], c:1},
+
+{q:"Câu 12. Hành vi nào KHÔNG phù hợp khi giao tiếp trên mạng?", a:[
+"Tôn trọng quan điểm khác",
+"Sử dụng từ ngữ thô tục và xúc phạm để thể hiện sự bất bình",
+"Tìm hiểu thông tin trước khi phát biểu",
+"Góp ý mang tính xây dựng"
+], c:1},
+
+{q:"Câu 13. Thuộc tính xác định URL của thẻ <a> là?", a:[
+"url",
+"href",
+"link",
+"src"
+], c:1},
+
+{q:"Câu 14. Lỗi của đoạn a href=www.example.com là?", a:[
+"Thiếu //",
+"Thiếu /",
+"Thiếu giao thức(http:// hoặc htpps://)",
+"Thiếu tên tệp"
+], c:2},
+
+{q:"Câu 15. Khai báo tạo siêu liên kết đúng là?", a:[
+"a href=\"trangnhat.html\">Trang chủ</a>",
+"a href=\"trang nhat.html\">Trang chủ</a>",
+"a link=\"trangnhat.html\">Trang chủ</a>",
+"a link=\"trang nhat.html\">Trang chủ</a>"
+], c:0},
+
+{q:"Câu 16. Lỗi trong đoạn mã p strong...strong p là?", a:[
+"Không được dùng strong",
+"Thừa thẻ đóng strong",
+"Thiếu / ở thẻ p thứ hai",
+"strong phải ngoài p"
+], c:2},
+
+{q:"Câu 17. Bảng có 2 hàng, mỗi hàng 1 ô được tạo bằng?", a:[
+"table td tr tr td table",
+"table tr tr tr tr table ",
+"table tr td Hàng 1 td tr tr tr Hàng2 td tr table",
+"table td td td td table"
+], c:2},
+
+{q:"Câu 18. Thẻ dùng định nghĩa cấu trúc bảng?", a:[
+"table, tr, tt",
+"table, tr, td",
+"table, head, th",
+"thead, tbody, tfoot"
+], c:1},
+
+{q:"Câu 19. Hiển thị top 10 theo thứ tự 1→10 nên dùng?", a:[
+"ol start=\"A\"",
+"ul start=\"1\"",
+"ul",
+"ol"
+], c:3},
+
+{q:"Câu 20. Đoạn iframe sau có lỗi không iframe src = https ://www.example.com width=“100” height=“400”?", a:[
+"Sai URL",
+"Sai kích thước",
+"Sai thuộc tính src",
+"Không có lỗi"
+], c:3},
+
+{q:"Câu 21. Thẻ chèn ảnh đúng là?", a:[
+"image src=\"a.jpg\"",
+"img href=\"a.jpg\"",
+"img src=\"a.jpg\" alt=\"\"",
+"img>a.jpg</img"
+], c:2},
+
+{q:"Câu 22. Thẻ tạo đoạn văn bản là?", a:[
+"h1",
+"a",
+"p",
+"div"
+], c:2},
+
+{q:"Câu 23. HTML có bao nhiêu cấp tiêu đề?", a:[
+"3",
+"4",
+"5",
+"6"
+], c:3},
+
+{q:"Câu 24. Thẻ in nghiêng nội dung là?", a:[
+"strong",
+"em",
+"mark",
+"b"
+], c:1},
+
+{q:"Câu 25. Thẻ a dùng để?", a:[
+"Tạo đoạn văn",
+"Tạo tiêu đề",
+"Tạo siêu liên kết",
+"Tạo bảng"
+], c:2},
+
+{q:"Câu 26. Thuộc tính xác định địa chỉ tài nguyên của <a>?", a:[
+"id",
+"src",
+"href",
+"class"
+], c:2},
+
+{q:"Câu 27. Liên kết đến phần tử trong cùng trang dùng?", a:[
+"a href=\"http://\"",
+"a href=\"#Tên định danh\"",
+"a href=\"mailto:\"",
+"a href=\"tel:\""
+], c:1},
+
+{q:"Câu 28. Thẻ tô nền vàng văn bản?", a:[
+"b",
+"i",
+"mark",
+"p"
+], c:2},
+
+{q:"Câu 29. Danh sách không thứ tự dùng thẻ?", a:[
+"ul",
+"ol",
+"li",
+"table"
+], c:0},
+
+{q:"Câu 30. Mục nội dung danh sách dùng thẻ?", a:[
+"ol",
+"ul",
+"li",
+"table"
+], c:2},
+
+{q:"Câu 31. Thuộc tính bắt đầu danh sách ol?", a:[
+"type",
+"start",
+"order",
+"list"
+], c:1},
+
+{q:"Câu 32. Thẻ tạo bảng HTML?", a:[
+"ul",
+"li",
+"table",
+"div"
+], c:2},
+
+{q:"Câu 33. Thẻ tạo hàng trong bảng?", a:[
+"td",
+"th",
+"tr",
+"caption"
+], c:2},
+
+{q:"Câu 34. Thẻ thêm chú thích cho bảng?", a:[
+"caption",
+"header",
+"note",
+"description"
+], c:0},
+
+{q:"Câu 35. Thẻ khai báo ô dữ liệu?", a:[
+"td Data td",
+"tr Data tr",
+"table Data table",
+"th Data th"
+], c:0},
+
+{q:"Câu 36. Thẻ chèn hình ảnh?", a:[
+"img",
+"audio",
+"video",
+"iframe"
+], c:0},
+
+{q:"Câu 37. Thuộc tính xác định tệp ảnh?", a:[
+"alt",
+"width",
+"height",
+"src"
+], c:3},
+
+{q:"Câu 38. Thẻ chèn âm thanh?", a:[
+"img",
+"audio",
+"video",
+"iframe"
+], c:1},
+
+{q:"Câu 39. Thuộc tính hiển thị điều khiển audio?", a:[
+"src",
+"controls",
+"autoplay",
+"loop"
+], c:1},
+
+{q:"Câu 40. Thẻ chèn video?", a:[
+"img",
+"audio",
+"video",
+"iframe"
+], c:2},
+];
+
+shuffle(mcq);
+let quiz = document.getElementById("quiz");
+mcq.forEach((x,i)=>{
+  let answers = x.a.map((text,index)=>({text, index}));
+  shuffle(answers);
+  x.shuffledAnswers = answers;
+  quiz.innerHTML += `<div class="question" id="q${i}">
+    <b>${x.q}</b><br>` +
+    answers.map(o=>`<label><input type="radio" name="q${i}" value="${o.index}"> ${o.text}</label>`).join("") +
+  `</div>`;
+});
+
+// ---------------- 6 câu đúng sai ----------------
+let dsq = [
+{
+q:"Câu 1. Nhận định về điều khiển nhập liệu trong biểu mẫu:",
+a:[
+"Ô textbox chỉ nhập được số ký tự giới hạn",
+"Radio button cho phép chọn nhiều mục",
+"Hộp kiểm Checkbox cho phép chọn nhiều mục",
+"Nút submit chỉ gửi dữ liệu khi có value"
+],
+c:[0,0,1,0]
+},
+{
+q:"Câu 2. Nhận định về tạo bảng HTML:",
+a:[
+"caption đặt sau tr và thiết lập thuộc tính cho thẻ td",
+"caption đặt ngay sau table và thiết lập thuộc tính cho thẻ table",
+" sử dụng thẻ caption ngay sp thẻ tr và thiết lập thuộc tính border đặt cho thẻ table",
+"sử dụng thẻ caption ngay sau thẻ table và thiết lập thuộc tính border đặt cho td "
+],
+c:[0,1,0,0]
+},
+{
+q:"Câu 3. Thuộc tính không bắt buộc của thẻ img:",
+a:[
+"src",
+"alt",
+"width",
+"height"
+],
+c:[0,0,1,1]
+},
+{
+q:"Câu 4. Thuộc tính audio để điều khiển phát nhạc:",
+a:[
+"src",
+"controls",
+"autoplay",
+"loop"
+],
+c:[0,1,0,0]
+}
+];
+let dsquiz = document.getElementById("dsquiz");
+dsq.forEach((x,i)=>{
+  dsquiz.innerHTML += `<div class="question" id="dsq${i}">
+    <b>${x.q}</b><br>` +
+    x.a.map((txt,j)=>`
+      <label>
+        <input type="radio" name="q${i}_${j}" value="1"> Đúng
+        <input type="radio" name="q${i}_${j}" value="0"> Sai
+        ${txt}
+      </label>`).join("") +
+  `</div>`;
+});
+// ---------------- Submit ----------------
+function submitAll(){
+  let score1=0, score2=0;
+
+  // Trắc nghiệm
+  mcq.forEach((x,i)=>{
+    let div = document.getElementById("q"+i);
+    let r = document.querySelector(`input[name="q${i}"]:checked`);
+    let user = r ? parseInt(r.value) : null;
+    if(user === x.c) score1++;
+    div.innerHTML += `<div class="answer-detail">Bạn chọn: <span class="${user===x.c?'correct':'wrong'}">${user!==null ? x.a[user]:'Chưa chọn'}${user===x.c?' ✅':' ❌'}</span> - Đáp án: <span class="correct">${x.a[x.c]}</span></div>`;
+  });
+
+  // Đúng sai
+  dsq.forEach((x,i)=>{
+    let div = document.getElementById("dsq"+i);
+    let details = "";
+    x.a.forEach((txt,j)=>{
+      let r = document.querySelector(`input[name="q${i}_${j}"]:checked`);
+      let user = r ? parseInt(r.value) : null;
+      let correct = x.c[j];
+      if(user === correct) score2++;
+      details += `<div class="answer-detail">
+        Ý: ${txt} - Bạn chọn: <span class="${user===correct?'correct':'wrong'}">${user!==null ? (user?'Đúng':'Sai'):'Chưa chọn'}${user===correct?' ✅':' ❌'}</span> - Đáp án: <span class="correct">${correct?'Đúng':'Sai'}</span>
+      </div>`;
+    });
+    div.innerHTML += details;
+  });
+
+  document.getElementById("result").innerText = `Điểm trắc nghiệm: ${score1}/40 - Điểm đúng/sai: ${score2}/16`;
+}
+</script>
+</body>
+</html>
